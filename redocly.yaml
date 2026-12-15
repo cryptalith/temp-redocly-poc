@@ -13,6 +13,13 @@ apis:
       # See plugins/orcid.js.
       orcid/proxy-token-url: on
 
+# The proxy only forwards to the spec's servers and its OAuth token URLs.
+# plugins/orcid.js rewrites tokenUrl to go through the proxy, so the real
+# token endpoint has to be allowed here.
+corsProxy:
+  allowedTargets:
+    - https://sandbox.orcid.org/oauth/token
+
 seo:
   title: ORCID API docs (Redocly POC)
 
