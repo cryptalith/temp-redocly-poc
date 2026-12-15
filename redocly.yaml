@@ -2,9 +2,16 @@
 # Same content and OpenAPI file as the GitBook and ReadMe POCs
 # (cryptalith/temp-gitbook-poc, cryptalith/temp-readme-poc).
 
+plugins:
+  - ./plugins/orcid.js
+
 apis:
   orcid-member@v3.0:
     root: openapi/orcid-member-api.json
+    decorators:
+      # Send Try it's OAuth token exchange through Redocly's CORS proxy.
+      # See plugins/orcid.js.
+      orcid/proxy-token-url: on
 
 seo:
   title: ORCID API docs (Redocly POC)

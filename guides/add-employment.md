@@ -176,13 +176,21 @@ Store the put-code (`1234567` here) with your own record of the employment. You 
 
 ## Try it from this page
 
-The console below is generated from the OpenAPI spec. Pick an example body, paste the `access_token` from step 2 as the bearer token, enter the researcher's iD as `orcid`, and send it to the sandbox. A `201` with a `Location` header means the employment was added.
+The console below is generated from the OpenAPI spec. Pick **Sandbox** as the server, pick an example body, enter the researcher's iD as `orcid`, and send it. A `201` with a `Location` header means the employment was added.
+
+You need an access token. Either:
+
+- paste the `access_token` from step 2 into **bearerAuth**, or
+- get one from this page: in **Security**, pick **orcidOAuth**, open **Configure New Token**, enter your client ID and client secret, and click **Request token**. ORCID asks the researcher to sign in and grant access, then the console fills in the token.
+
+{% admonition type="warning" name="Register the callback first" %}
+To get a token from this page, add `https://orcid-docs.redocly.app/_auth/replay-oauth2` to your sandbox client's redirect URIs. ORCID rejects any redirect URI that isn't registered on the client.
+{% /admonition %}
 
 {% replay-openapi
   descriptionFile="../openapi/orcid-member-api.json"
   operationId="add-employment"
   exampleKey="minimal"
-  hideOtherSecuritySchemes=true
 /%}
 
 The same call as a code sample, generated from the spec:
