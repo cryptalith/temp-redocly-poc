@@ -1,0 +1,36 @@
+# Redocly project config for the ORCID API docs POC.
+# Same content and OpenAPI file as the GitBook and ReadMe POCs
+# (cryptalith/temp-gitbook-poc, cryptalith/temp-readme-poc).
+
+apis:
+  orcid-member@v3.0:
+    root: openapi/orcid-member-api.json
+
+seo:
+  title: ORCID API docs (Redocly POC)
+
+navbar:
+  items:
+    - page: index.md
+      label: Get started
+    - page: guides/add-employment.md
+      label: Guides
+    - page: openapi/orcid-member-api.json
+      label: API reference
+    - href: https://info.orcid.org/documentation/
+      label: ORCID documentation
+      external: true
+
+openapi:
+  # Try it (Replay) goes through Redocly's built-in CORS proxy (/_api/cors/),
+  # which only forwards to the servers declared in the spec.
+  hideReplay: false
+  codeSamples:
+    languages:
+      - lang: curl
+      - lang: Python
+      - lang: JavaScript
+
+# Lint rules for `npx @redocly/cli lint`.
+extends:
+  - recommended

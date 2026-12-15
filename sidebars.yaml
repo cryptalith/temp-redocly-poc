@@ -1,0 +1,12 @@
+- page: index.md
+  label: Get started
+- group: Guides
+  expanded: true
+  items:
+    - page: guides/add-employment.md
+      label: Add an employment
+- group: Reference
+  expanded: true
+  items:
+    - page: openapi/orcid-member-api.json
+      label: ORCID Member API
